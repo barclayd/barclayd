@@ -39,14 +39,22 @@ profile when the user names it or the active task clearly establishes it.
    to read output and follow the same process. Don't assume Codex tool names are
    available in another agent.
 
-3. Immediately send the actual link and code printed by this invocation:
+3. Immediately share the full device URL and code printed by this invocation.
+   Dan needs to copy the URL into Safari because sign-in fails in the Codex
+   browser on his phone. Put the URL alone in a copyable code block with no
+   Markdown link label. Prefer the autofill URL and preserve it exactly,
+   including the fragment and `user_code` parameter. If the CLI prints only
+   the basic device URL, share that in full with the code below it.
 
-   > Open [AWS sign-in](ACTUAL_VERIFICATION_URL) on your phone and authorise it.
-   > If asked for a code, enter **ACTUAL_USER_CODE**. The command is waiting on
-   > your laptop; I'll verify access when approval completes.
+   > Copy this link into Safari on your phone and authorise AWS sign-in.
+   >
+   > ```text
+   > ACTUAL_VERIFICATION_URL
+   > ```
+   >
+   > If prompted, enter **ACTUAL_USER_CODE**. I'll verify access on your
+   > laptop once you approve.
 
-   Prefer the printed URL that autofills the code. The link may open in the
-   phone's browser from the chat. Device authorisation supports another device;
    `--no-browser` alone does not make the default PKCE flow suitable for this.
    Do not substitute the CLI's default PKCE login URL, open a desktop browser,
    request passwords or MFA codes in chat, or save device codes in skill files.
